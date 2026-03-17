@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DRP-TV Schedule Viewer</title>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: lightgray;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    select {
+      margin-bottom: 20px;
+      padding: 8px;
+      font-size: 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .category {
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <h1>DRP-TV Schedule Viewer</h1>
+
+    <label>Filter by Category:</label>
+    <select v-model="selectedCategory">
+      <option value="">All</option>
+      <option>Education</option>
+      <option>Wellness</option>
+      <option>Self-Help</option>
+    </select>
+
+    <div v-for="program in filteredPrograms" :key="program.id" class="card">
+      <h3>{{ program.title }}</h3>
+      <p>{{ program.time }}</p>
+      <p class="category">{{ program.category }}</p>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          selectedCategory: "",
+          programs: [
+            { id: 1, title: "Job Skills Workshop", time: "9:00 AM", category: "Education" },
+            { id: 2, title: "Healthy Living Tips", time: "11:00 AM", category: "Wellness" },
+            { id: 3, title: "Anger Management", time: "1:00 PM", category: "Self-Help" },
+            { id: 4, title: "GED Prep Course", time: "3:00 PM", category: "Education" }
+          ]
+        };
+      },
+      computed: {
+        filteredPrograms() {
+          if (!this.selectedCategory) return this.programs;
+          return this.programs.filter(
+            p => p.category === this.selectedCategory
+          );
+        }
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>
